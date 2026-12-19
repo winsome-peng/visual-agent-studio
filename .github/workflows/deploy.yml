@@ -23,6 +23,10 @@ jobs:
         with:
           node-version: 20
           cache: npm
+      # Pages 未启用时自动启用（Source 会设为 GitHub Actions）
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: npm ci
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
