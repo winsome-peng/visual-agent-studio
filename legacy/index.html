@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Agent Studio · 可视化编程 Agent</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div class="boot">正在加载 Vue 运行时…</div>
+  </div>
+
+  <!-- 本地 Vue 3 运行时，无需构建、无需联网 -->
+  <script src="vendor/vue.global.prod.js"></script>
+
+  <!-- 基础设施 -->
+  <script src="src/lib/code-map.js"></script>
+  <script src="src/lib/preview-bridge.js"></script>
+  <script src="src/agent/agent.js"></script>
+
+  <!-- 组件 -->
+  <script src="src/components/chat-panel.js"></script>
+  <script src="src/components/preview-panel.js"></script>
+  <script src="src/components/code-panel.js"></script>
+  <script src="src/components/app.js"></script>
+
+  <script src="src/main.js"></script>
+</body>
+
+</html>
