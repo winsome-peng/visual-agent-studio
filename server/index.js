@@ -199,8 +199,8 @@ function serveStatic(req, res) {
     res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end(
       'Visual Agent Studio 代理已启动（' + MODEL + '）。\n\n' +
-        '开发模式请另开终端运行 npm run dev，然后访问 http://localhost:5173\n' +
-        '生产模式请先 npm run build，再访问 http://localhost:' + PORT + '\n'
+      '开发模式请另开终端运行 npm run dev，然后访问 http://localhost:5173\n' +
+      '生产模式请先 npm run build，再访问 http://localhost:' + PORT + '\n'
     );
     return;
   }

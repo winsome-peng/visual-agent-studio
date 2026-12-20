@@ -21,7 +21,7 @@ export default function ChatPanel() {
         </article>
         <article className="message agent-message">
           <span className="message-role">Agent</span>
-          <p>中间已经渲染出静态示例，右侧可以查看对应源码。</p>
+          <p>点击中间预览里的元素，右侧 Monaco 会定位并高亮对应源码。</p>
         </article>
       </div>
 

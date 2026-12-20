@@ -5,7 +5,10 @@
   "type": "module",
   "description": "可视化编程 Agent：对话生成、实时预览、DOM 与源码映射、局部修改和版本回滚",
   "scripts": {
+    "build:runtime": "node scripts/build-preview-runtime.mjs",
+    "predev": "npm run build:runtime",
     "dev": "vite",
+    "prebuild": "npm run build:runtime",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "postinstall": "patch-package",
@@ -13,6 +16,9 @@
     "start": "node server/index.js"
   },
   "dependencies": {
+    "@babel/standalone": "^8.1.9",
+    "@babel/types": "^8.1.8",
+    "esbuild-wasm": "^0.28.2",
     "monaco-editor": "^0.52.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -22,6 +28,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.12",
     "patch-package": "^8.0.1",
     "typescript": "~5.7.2",
     "vite": "^6.0.0",

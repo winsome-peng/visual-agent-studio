@@ -4,18 +4,19 @@
 
 当前仓库正在从 Vue 原型迁移到 **React + TypeScript**。原完整交互原型保留在 `prototype-vue` 分支。
 
-## 当前进度：阶段一
+## 当前进度：阶段三
 
 已完成：
 
-- Vite + React + TypeScript 工程
-- Monaco Editor、Zustand 依赖
-- `vite-plugin-monaco-editor` 配置与 Node 新版本兼容补丁
-- 左侧聊天区 / 中间预览区 / 右侧代码区的三栏 Flex 布局
-- iframe 通过 `srcDoc` 渲染静态用户卡片
-- Monaco 显示同一份 HTML 源码
+- Vite + React + TypeScript 工程与三栏 Flex 布局
+- Monaco 与 Zustand 双向绑定，保存当前代码与历史版本栈
+- Babel AST 插件为原生 JSX 注入 `data-source="file:line:column"` 和结束位置
+- `esbuild-wasm` 编译 TSX，iframe 使用本地 React 运行时实时渲染
+- 预览元素 hover 描边、点击选中与 postMessage 通信
+- 无标记子节点通过最近带 `data-source` 的祖先回退定位
+- Monaco 按源码范围高亮并自动滚动到选中元素
 
-尚未接入：代码编辑同步、JSX 浏览器编译、DOM 点选映射、LLM、版本回滚。
+尚未接入：LLM 局部 patch、版本回滚界面、体验优化。
 
 ## 运行
 
@@ -39,7 +40,9 @@ src/
 │   ├── ChatPanel.tsx       # 左栏聊天骨架
 │   ├── PreviewPanel.tsx    # 中栏 iframe 预览
 │   └── CodePanel.tsx       # 右栏 Monaco 编辑器
-├── constants/preview.ts    # 阶段一共用的静态 HTML
+├── constants/default-component.ts # 默认可编辑 React 卡片
+├── preview/                # esbuild-wasm 编译与 iframe 文档
+├── store/studio.ts         # Zustand 代码与版本状态
 ├── App.tsx                 # 三栏布局
 ├── main.tsx                # React 入口
 └── styles.css              # 莫兰迪色系样式

@@ -1,9 +1,14 @@
 import { useEffect, useRef } from 'react';
 import * as monaco from 'monaco-editor';
-import { PREVIEW_HTML } from '../constants/preview';
+import { useStudioStore } from '../store/studio';
 
 export default function CodePanel() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const editorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
+  const decorationsRef = useRef<monaco.editor.IEditorDecorationsCollection | null>(null);
+  const code = useStudioStore((state) => state.code);
+  const selection = useStudioStore((state) => state.selection);
+  const setCode = useStudioStore((state) => state.setCode);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -27,11 +32,19 @@ export default function CodePanel() {
       }
     });
 
+    monaco.languages.typescript.typescriptDefaults.setDiagnosticsOptions({
+      noSemanticValidation: true,
+      noSyntaxValidation: true
+    });
+
+    const model = monaco.editor.createModel(
+      useStudioStore.getState().code,
+      'typescript',
+      monaco.Uri.parse('file:///App.tsx')
+    );
     const editor = monaco.editor.create(containerRef.current, {
-      value: PREVIEW_HTML,
-      language: 'html',
+      model,
       theme: 'morandi-light',
-      readOnly: true,
       automaticLayout: true,
       fontSize: 13,
       lineHeight: 22,
@@ -42,11 +55,57 @@ export default function CodePanel() {
       scrollBeyondLastLine: false,
       padding: { top: 14, bottom: 14 },
       renderLineHighlight: 'none',
+      tabSize: 2,
       scrollbar: { verticalScrollbarSize: 8, horizontalScrollbarSize: 8 }
     });
 
-    return () => editor.dispose();
-  }, []);
+    const subscription = editor.onDidChangeModelContent(() => {
+      setCode(editor.getValue());
+    });
+    editorRef.current = editor;
+
+    return () => {
+      subscription.dispose();
+      decorationsRef.current?.clear();
+      editor.dispose();
+      model.dispose();
+      editorRef.current = null;
+    };
+  }, [setCode]);
+
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (editor && editor.getValue() !== code) {
+      editor.setValue(code);
+    }
+  }, [code]);
+
+  useEffect(() => {
+    const editor = editorRef.current;
+    if (!editor) return;
+
+    decorationsRef.current?.clear();
+    decorationsRef.current = null;
+    if (!selection) return;
+
+    const range = new monaco.Range(
+      selection.startLine,
+      selection.startColumn,
+      selection.endLine,
+      selection.endColumn
+    );
+    decorationsRef.current = editor.createDecorationsCollection([
+      {
+        range,
+        options: {
+          className: 'source-selection-range',
+          linesDecorationsClassName: 'source-selection-glyph',
+          hoverMessage: { value: `预览选中：${selection.tag}` }
+        }
+      }
+    ]);
+    editor.revealRangeInCenter(range);
+  }, [selection]);
 
   return (
     <section className="panel code-panel" aria-label="代码区">
@@ -55,9 +114,14 @@ export default function CodePanel() {
           <span className="panel-kicker">SOURCE</span>
           <h2>代码</h2>
         </div>
-        <span className="panel-tag">index.html · 只读</span>
+        <span className="panel-tag">
+          {selection
+            ? `已定位 L${selection.startLine}–L${selection.endLine}`
+            : 'App.tsx · 可编辑'}
+        </span>
       </header>
       <div className="editor-container" ref={containerRef} />
+      <footer className="editor-status">修改代码后，中间预览会自动重新编译</footer>
     </section>
   );
 }
