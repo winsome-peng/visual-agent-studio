@@ -1,5 +1,13 @@
 import { INSPECTOR_SCRIPT, INSPECTOR_STYLES } from './inspector';
 
+/**
+ * iframe 用 srcDoc 渲染，文档地址是 about:srcdoc，相对路径的基准 URL 依赖浏览器实现。
+ * 这里按当前页面地址解析成绝对地址，本地根路径和 Pages 子路径都能加载到运行时。
+ */
+function runtimeScriptURL() {
+  return new URL(`${import.meta.env.BASE_URL}vendor/react-runtime.js`, window.location.href).href;
+}
+
 /** 把编译后的 JS、React 运行时和挂载逻辑拼成 iframe 文档。 */
 export function buildPreviewDocument(compiledCode: string) {
   // 防止组件源码中的 </script> 提前结束宿主脚本。
@@ -30,7 +38,7 @@ export function buildPreviewDocument(compiledCode: string) {
   <div id="root"></div>
   <pre id="preview-error"></pre>
   <script>${INSPECTOR_SCRIPT}</script>
-  <script src="./vendor/react-runtime.js"></script>
+  <script src="${runtimeScriptURL()}"></script>
   <script>
     (function () {
       function showError(error) {
@@ -44,6 +52,10 @@ export function buildPreviewDocument(compiledCode: string) {
       });
 
       try {
+        if (!window.React || !window.ReactDOM) {
+          throw new Error('React 预览运行时加载失败，请检查 vendor/react-runtime.js 是否能访问');
+        }
+
         var module = { exports: {} };
         var requireModule = function (id) {
           if (id === 'react') return window.React;

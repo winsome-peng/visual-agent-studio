@@ -387,7 +387,9 @@ textarea:disabled {
     flex-basis: 35%;
   }
 
-  .panel-tag {
+  /* 代码区的定位标签承载选中行反馈，窄屏也要保留 */
+  .chat-panel .panel-tag,
+  .preview-panel .panel-tag {
     display: none;
   }
 }
