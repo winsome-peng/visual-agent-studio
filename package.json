@@ -1,27 +1,30 @@
 {
   "name": "visual-agent-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "可视化编程 Agent 框架：对话生成界面、点选元素定位源码、局部改码与版本回滚",
-  "keywords": [
-    "visual-programming",
-    "ai-agent",
-    "vue3",
-    "vite",
-    "low-code"
-  ],
+  "description": "可视化编程 Agent：对话生成、实时预览、DOM 与源码映射、局部修改和版本回滚",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "postinstall": "patch-package",
     "server": "node server/index.js",
     "start": "node server/index.js"
   },
   "dependencies": {
-    "vue": "^3.5.13"
+    "monaco-editor": "^0.52.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zustand": "^5.0.2"
   },
   "devDependencies": {
-    "vite": "^6.0.0"
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "patch-package": "^8.0.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.0",
+    "vite-plugin-monaco-editor": "^1.1.0"
   }
 }
