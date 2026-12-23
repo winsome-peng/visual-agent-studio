@@ -14,9 +14,9 @@ export default function App() {
           </div>
         </div>
         <div className="topbar-meta">
-          <span className="stage-badge">P0 · 阶段三</span>
+          <span className="stage-badge">P0 · 阶段四</span>
           <span className="runtime-badge">React + TypeScript</span>
-          <span className="status-badge"><i />点选源码映射已启用</span>
+          <span className="status-badge"><i />已接入模型局部修改</span>
         </div>
       </header>
 
